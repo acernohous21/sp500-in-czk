@@ -1,85 +1,104 @@
-# What did the S&P 500 really earn a Czech investor?
+# Kolik S&P 500 doopravdy vydělal českému investorovi?
 
-Every chart of the S&P 500 is in US dollars. A Czech investor buys with crowns and spends crowns,
-so two things sit between the chart and the wallet: the **exchange rate** and **inflation**.
+Každý graf S&P 500 je v amerických dolarech. Český investor kupuje za koruny a v korunách utrácí,
+takže mezi grafem a peněženkou stojí dvě věci: **kurz** a **inflace**.
 
-This project joins three public data sources and answers one question:
-**how much did an S&P 500 fund earn in Czech crowns, after inflation?**
+Projekt spojuje tři veřejné zdroje dat a odpovídá na jednu otázku:
+**kolik fond na S&P 500 vydělal v korunách po inflaci?**
 
-The full analysis with code is in [analysis.ipynb](analysis.ipynb).
+Celá analýza i s kódem je v [analysis.ipynb](analysis.ipynb).
 
-## Findings
+## Co vyšlo
 
-Data from May 2019, when the fund started, to October 2026 (90 months).
+Data od května 2019, kdy fond vznikl, do října 2026 (90 měsíců).
 
-### One fund, three answers
+### Jeden fond, tři odpovědi
 
-| Period | USD | CZK | CZK after inflation |
+| Období | USD | CZK | CZK po inflaci |
 | --- | --- | --- | --- |
-| Last year | +12.1 % | +16.1 % | +13.7 % |
-| Last 2 years | +35.3 % | +26.8 % | +21.4 % |
-| Last 5 years | +75.1 % | +73.1 % | +27.3 % |
-| Since May 2019 | +191.4 % | +174.5 % | +85.8 % |
+| Poslední rok | +12,1 % | +16,1 % | +13,7 % |
+| Poslední 2 roky | +35,3 % | +26,8 % | +21,4 % |
+| Posledních 5 let | +75,1 % | +73,1 % | +27,3 % |
+| Od května 2019 | +191,4 % | +174,5 % | +85,8 % |
 
-- **Over the last five years, inflation took most of the gain.** The fund returned 11.6 % a year in crowns,
-  but only 4.9 % a year after Czech inflation.
-- **The exchange rate works both ways.** Over the last year the dollar gained 3.6 % against the crown, which helped.
-  Over the last two years it lost 6.3 %, which cost a Czech investor about a quarter of the dollar return.
+- **Za posledních pět let sebrala většinu zisku inflace.** Fond vynesl 11,6 % ročně v korunách,
+  ale po české inflaci jen 4,9 % ročně.
+- **Kurz funguje oběma směry.** Za poslední rok dolar vůči koruně posílil o 3,6 %, což pomohlo.
+  Za poslední dva roky oslabil o 6,3 % a českého investora to stálo asi čtvrtinu dolarového výnosu.
 
-![Growth of 100 in three units](img/growth.png)
+![Vývoj hodnoty 100 ve třech jednotkách](img/growth.png)
 
-### Investing 10,000 CZK every month
+### Pravidelně 10 000 Kč měsíčně
 
-| Months | Paid in | Value | Profit | Profit after inflation |
+| Měsíců | Vloženo | Hodnota | Zisk | Zisk po inflaci |
 | --- | --- | --- | --- | --- |
-| 12 | 120,000 | 132,159 | +12,159 (+10.1 %) | +10,722 (+8.8 %) |
-| 24 | 240,000 | 280,157 | +40,157 (+16.7 %) | +35,310 (+14.4 %) |
-| 60 | 600,000 | 887,178 | +287,178 (+47.9 %) | +235,933 (+36.2 %) |
+| 12 | 120 000 Kč | 132 159 Kč | +12 159 Kč (+10,1 %) | +10 722 Kč (+8,8 %) |
+| 24 | 240 000 Kč | 280 157 Kč | +40 157 Kč (+16,7 %) | +35 310 Kč (+14,4 %) |
+| 60 | 600 000 Kč | 887 178 Kč | +287 178 Kč (+47,9 %) | +235 933 Kč (+36,2 %) |
 
-### Two good years are not a rule
+### Dva dobré roky nejsou pravidlo
 
-Repeating the same 24-month plan for every possible starting month gives 67 two-year periods.
-**27 % of them ended in a loss after inflation.** The worst lost 19.6 %, the median gained 9.7 %, the best gained 34.1 %.
+Když stejný dvouletý plán zopakuju pro každý možný začátek v datech, vyjde 67 dvouletých období.
+**27 % z nich skončilo po inflaci ve ztrátě.** Nejhorší ztratilo 19,6 %, medián je +9,7 %, nejlepší vydělalo 34,1 %.
 
-![Every 24-month plan](img/two_year_plans.png)
+![Každý dvouletý plán](img/two_year_plans.png)
+
+## Vlastní nákupy
+
+Stejný výpočet jde pustit nad seznamem skutečných nákupů. Stačí CSV se dvěma sloupci:
+
+```
+date,amount_czk
+2025-06-16,10000
+2025-08-04,15000
+```
+
+```bash
+python purchases.py my_purchases.csv
+```
+
+Každý nákup se ocení cenou fondu a kurzem ze svého dne. Soubor `my_purchases.csv` je v `.gitignore`,
+takže zůstane jen v počítači. Ukázka formátu je v `purchases.example.csv`.
 
 ## Data
 
-| Data | Source |
+| Data | Zdroj |
 | --- | --- |
-| Daily price of Vanguard S&P 500 UCITS ETF (VUAA, USD, accumulating), London Stock Exchange | Yahoo Finance chart endpoint |
-| Daily USD/CZK exchange rate | [Czech National Bank](https://www.cnb.cz/cs/financni-trhy/devizovy-trh/kurzy-devizoveho-trhu/kurzy-devizoveho-trhu/) |
-| Czech consumer prices, HICP, 2015 = 100 | [Eurostat, prc_hicp_minr](https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_minr/default/table) |
+| Denní cena Vanguard S&P 500 UCITS ETF (VUAA, USD, akumulační), londýnská burza | Yahoo Finance, rozhraní pro grafy |
+| Denní kurz USD/CZK | [Česká národní banka](https://www.cnb.cz/cs/financni-trhy/devizovy-trh/kurzy-devizoveho-trhu/kurzy-devizoveho-trhu/) |
+| České spotřebitelské ceny, HICP, 2015 = 100 | [Eurostat, prc_hicp_minr](https://ec.europa.eu/eurostat/databrowser/view/prc_hicp_minr/default/table) |
 
-I use the price of the fund I hold rather than the index. Its price already includes reinvested dividends
-and the fund's fee. For each month I take the price and the exchange rate from its last trading day.
+Používám cenu fondu, který sám držím, ne index. V jeho ceně jsou už reinvestované dividendy i poplatek fondu.
+Pro každý měsíc beru cenu a kurz z posledního obchodního dne.
 
-## What this does not include
+## Co v tom není
 
-- Broker fees and currency conversion fees.
-- Taxes.
-- Real purchase dates: the analysis uses month-end prices and month-end exchange rates.
-- The national CPI: Eurostat's harmonised index differs slightly from the Czech Statistical Office's figure.
-- The future: the data covers only the years since 2019, an unusually good period for US stocks.
+- Poplatky brokera a poplatky za směnu měn.
+- Daně.
+- Skutečný kurz směny: počítám s kurzem ČNB, broker směňuje za svůj.
+- Národní index inflace: harmonizovaný index Eurostatu se od čísla ČSÚ mírně liší.
+- Budoucnost: data pokrývají jen roky od 2019, pro americké akcie neobvykle dobré období.
 
-This is an analysis of past data, not investment advice.
+Je to analýza minulých dat, ne investiční doporučení.
 
-## How to run
+## Spuštění
 
 ```bash
 python -m venv .venv
-.venv\Scripts\activate            # Windows; on Linux and macOS: source .venv/bin/activate
+.venv\Scripts\activate            # Windows; na Linuxu a macOS: source .venv/bin/activate
 pip install -r requirements.txt
 
-python fetch.py                   # downloads raw data into data/raw (add --refresh to update)
+python fetch.py                   # stáhne data do data/raw (s --refresh je stáhne znovu)
 jupyter notebook analysis.ipynb
 ```
 
-## Files
+## Soubory
 
 ```
-fetch.py         downloads the three data sources
-data.py          reads them and joins them into one row per month
-analysis.ipynb   the analysis, with charts
-analysis.py      the same notebook as plain text, for readable diffs
+fetch.py                 stažení tří zdrojů dat
+data.py                  načtení a spojení do tabulky po měsících a po dnech
+purchases.py             výpočet nad seznamem vlastních nákupů
+analysis.ipynb           analýza s grafy
+analysis.py              tentýž notebook jako čistý text, kvůli čitelným změnám v gitu
+purchases.example.csv    ukázka formátu nákupů
 ```

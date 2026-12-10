@@ -1,3 +1,6 @@
 .venv/
 __pycache__/
 .ipynb_checkpoints/
+
+# my real purchases stay on my computer
+my_purchases.csv
