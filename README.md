@@ -60,6 +60,9 @@ python purchases.py my_purchases.csv
 Každý nákup se ocení cenou fondu a kurzem ze svého dne. Soubor `my_purchases.csv` je v `.gitignore`,
 takže zůstane jen v počítači. Ukázka formátu je v `purchases.example.csv`.
 
+Výpočet jsem ověřil na vlastním účtu: hodnota spočítaná jen z veřejných dat a seznamu nákupů se od stavu,
+který ukazoval broker, lišila o méně než 0,1 %.
+
 ## Data
 
 | Data | Zdroj |

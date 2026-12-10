@@ -20,7 +20,7 @@ from data import load_days
 
 
 def load_purchases(path: str) -> list[tuple[str, float]]:
-    table = pd.read_csv(path)
+    table = pd.read_csv(path, comment="#")   # lines starting with # are notes
     return list(zip(table["date"].astype(str), table["amount_czk"].astype(float)))
 
 
